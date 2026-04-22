@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sora: 'Sora', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sora);
+  background: #f8faf9;
+  color: #1a2235;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8d9d1; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #1a9e73; }
+
+/* ── Utility classes ─────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold
+           px-6 py-2.5 rounded-xl transition-all duration-200
+           shadow-sm hover:shadow-glow active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-700 hover:bg-primary-50
+           font-semibold px-6 py-2.5 rounded-xl transition-all duration-200
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100 font-medium px-4 py-2
+           rounded-xl transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover
+           transition-shadow duration-300 border border-slate-100;
+  }
+
+  .input {
+    @apply w-full border border-slate-200 rounded-xl px-4 py-2.5
+           text-slate-800 placeholder-slate-400 focus:outline-none
+           focus:ring-2 focus:ring-primary-400 focus:border-transparent
+           transition-all duration-200 bg-white text-sm;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-600 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold
+           px-2.5 py-1 rounded-full;
+  }
+
+  .badge-green  { @apply bg-primary-50 text-primary-700; }
+  .badge-yellow { @apply bg-amber-50 text-amber-700; }
+  .badge-red    { @apply bg-red-50 text-red-600; }
+  .badge-blue   { @apply bg-blue-50 text-blue-700; }
+  .badge-gray   { @apply bg-slate-100 text-slate-600; }
+
+  .section-title {
+    @apply font-display text-2xl md:text-3xl font-bold text-slate-800;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* ── Animations ──────────────────────────────── */
+.animate-fade-up {
+  animation: fadeUp 0.5s ease forwards;
+}
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Stars ───────────────────────────────────── */
+.star-filled { color: #f59e0b; }
+.star-empty  { color: #e2e8f0; }
